@@ -16,8 +16,8 @@ import InvestmentSection from '../layout/InvestmentSection';
 
 const plans = [
   { id: 1, label: "Starter Plan", bracket: "Below 5 Lakh", return: "24%", min: 300000, rate: 0.24 },
-  { id: 2, label: "Growth Plan", bracket: "5 to 10 Lakh", return: "36%", min: 500000, rate: 0.40 },
-  { id: 3, label: "Elite Plan", bracket: "Above 10 Lakh", return: "60%", min: 1000001, rate: 0.60 },
+  { id: 2, label: "Growth Plan", bracket: "5 to 50 Lakh", return: "36%", min: 500000, rate: 0.40 },
+  { id: 3, label: "Elite Plan", bracket: "Above 50 Lakh", return: "60%", min: 5000000, rate: 0.60 },
 ];
 
 const investmentAreas = [

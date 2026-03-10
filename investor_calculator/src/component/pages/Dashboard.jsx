@@ -156,39 +156,62 @@ const Dashboard = ({ onWithdraw, onDeposit }) => {
         </button>
       </div>
 
-      {/* 2. INVESTMENT ASSETS */}
-      <section>
-        <div className="flex justify-between items-end mb-5 px-1">
-          <h3 className="text-xl font-black text-[#0f172a]">Investment Assets</h3>
-          {investments.length > 2 && (
-            <button onClick={() => setIsInvExpanded(!isInvExpanded)} className="text-[11px] font-black text-emerald-600 uppercase">
-              {isInvExpanded ? "Collapse" : "Manage All"}
-            </button>
-          )}
-        </div>
-        <div className="space-y-4">
-          {(isInvExpanded ? investments : investments.slice(0, 2)).map((inv) => (
-            <div key={inv.id} className="bg-white rounded-[32px] p-5 border border-slate-100 shadow-sm">
-              <div className="flex justify-between items-start mb-6">
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-700"><Wallet size={20} /></div>
-                  <div>
-                    <h4 className="font-black text-[#1e293b] text-sm">{inv.plan_name}</h4>
-                    <span className="text-[9px] text-emerald-600 font-black uppercase tracking-widest">Active Pot</span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex justify-between items-end">
-                <div>
-                  <p className="text-[9px] font-bold text-slate-400 uppercase mb-1">Invested Amount</p>
-                  <p className="text-xl font-black text-[#0a261a]">₹{Number(inv.total_available_balance).toLocaleString("en-IN")}</p>
-                </div>
-                <p className="font-black text-emerald-500 text-sm">+₹{(Math.floor(Number(inv.todays_profit) * 100) / 100).toFixed(2)}</p>
-              </div>
+    {/* 2. INVESTMENT ASSETS */}
+<section>
+  <div className="flex justify-between items-end mb-5 px-1">
+    <h3 className="text-xl font-black text-[#0f172a]">Investment Assets</h3>
+    {investments.length > 2 && (
+      <button onClick={() => setIsInvExpanded(!isInvExpanded)} className="text-[11px] font-black text-emerald-600 uppercase">
+        {isInvExpanded ? "Collapse" : "Manage All"}
+      </button>
+    )}
+  </div>
+  <div className="space-y-4">
+    {(isInvExpanded ? investments : investments.slice(0, 2)).map((inv) => (
+      <div key={inv.id} className="bg-white rounded-[32px] p-5 border border-slate-100 shadow-sm">
+        <div className="flex justify-between items-start mb-4">
+          <div className="flex gap-4">
+            <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-700">
+              <Wallet size={20} />
             </div>
-          ))}
+            <div>
+              <h4 className="font-black text-[#1e293b] text-sm">{inv.plan_name}</h4>
+              <span className="text-[9px] text-emerald-600 font-black uppercase tracking-widest">Active Pot</span>
+            </div>
+          </div>
         </div>
-      </section>
+
+        {/* Principal Details Row */}
+        <div className="grid grid-cols-2 gap-4 py-3 border-y border-slate-50 mb-4">
+          <div>
+            <p className="text-[8px] font-bold text-slate-400 uppercase mb-1">Initial Amount</p>
+            <p className="text-xs font-black text-slate-600">₹{Number(inv.initial_principal).toLocaleString("en-IN")}</p>
+          </div>
+          <div className="border-l border-slate-50 pl-4">
+            <p className="text-[8px] font-bold text-slate-400 uppercase mb-1">Current Amount</p>
+            <p className="text-xs font-black text-slate-600">₹{Number(inv.current_principal).toLocaleString("en-IN")}</p>
+          </div>
+        </div>
+
+        {/* Main Balance Row */}
+        <div className="flex justify-between items-end">
+          <div>
+            <p className="text-[9px] font-bold text-emerald-600 uppercase mb-1">Total Available Balance</p>
+            <p className="text-xl font-black text-[#0a261a]">
+              ₹{Number(inv.total_available_balance).toLocaleString("en-IN")}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-[8px] font-bold text-slate-400 uppercase mb-1">Today's Profit</p>
+            <p className="font-black text-emerald-500 text-sm">
+              +₹{Number(inv.todays_profit).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            </p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
 
       {/* 3. ACTIVITY LEDGER (With Internal Loading) */}
       <section id="activity-ledger">

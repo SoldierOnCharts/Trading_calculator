@@ -20,14 +20,14 @@ const plans = [
     id: 2,
     name: "Growth Plan",
     label: "Growth Plan (36% Yearly)",
-    min: 50000,
+    min: 500000,
     max: 5000000,
   },
   {
     id: 3,
     name: "Elite Plan",
     label: "Elite VIP Plan (60% Yearly)",
-    min: 1000000,
+    min: 5010000,
     max: Infinity,
   },
 ];
