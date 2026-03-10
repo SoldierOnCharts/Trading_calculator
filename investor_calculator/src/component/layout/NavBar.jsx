@@ -18,7 +18,7 @@ const Navbar = ({ showBack, onBack }) => {
       <div className="flex items-center gap-4">
       
         <div className="font-black text-2xl tracking-tighter text-[#0a261a]">
-          <img src="./splashlogo.svg" alt="" />{" "}
+        {" "}
         </div>
       </div>
 
